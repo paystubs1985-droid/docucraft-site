@@ -172,7 +172,7 @@ ${c("pdf","PDF editing","Sample of merged, ordered and compressed pages in one c
 ${c("data","Excel spreadsheet","Sample table with clear headers and organized columns.",`<div class="pv"><div class="xl"><b>Item</b><b>Qty</b><b>Total</b><span>Sample A</span><span>10</span><span>$00</span><span>Sample B</span><span>4</span><span>$00</span><span>Sample C</span><span>7</span><span>$00</span></div></div>`)}
 ${c("ppt","Presentation","Sample slide with a consistent layout and clear hierarchy.",`<div class="sl"><i class="t" style="height:14px;width:60%"></i><i class="g" style="width:20%"></i><i style="width:80%"></i><i style="width:65%"></i></div>`)}
 </div></div></section>${ctaBand()}`};
-function reveal(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll("#app section .wrap").forEach(e=>{e.classList.add("rv");io.observe(e)})}
+function reveal(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:0});document.querySelectorAll("#app section .wrap").forEach(e=>{e.classList.add("rv");io.observe(e)})}
 let ovOn=false;
 function loadOv(){try{const o=JSON.parse(localStorage.getItem("dc_ov")||"null");if(o&&o.cfg){Object.assign(CONFIG,o.cfg);Object.assign(D,o.D||{});ovOn=true}}catch(e){}}
 function testi(){const TS=CONFIG.testimonials||[1,2,3].map(i=>({q:"[SAMPLE TESTIMONIAL "+i+": replace with a real client's words.]",n:"[Client name, role] (placeholder)"}));const ph=TS.some(t=>t.q.startsWith("[SAMPLE"));return `${ph?'<p class="ph">Sample placeholders. Replace with genuine client feedback before publishing.</p>':""}<div class="grid">${TS.map(t=>`<figure class="card" style="margin:0"><blockquote class="quote" style="margin:0">&ldquo;${esc(t.q)}&rdquo;</blockquote><figcaption style="margin-top:8px;font-size:.88rem">${esc(t.n)}</figcaption></figure>`).join("")}</div>`}
@@ -251,4 +251,5 @@ addEventListener("hashchange",route);route()}
 fetch("/api/config",{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(o=>{if(o&&o.cfg){Object.assign(CONFIG,o.cfg);Object.assign(D,o.D||{})}}).catch(()=>{}).finally(init);
 </script>
 </body>
-</html>
+</html> 
+
